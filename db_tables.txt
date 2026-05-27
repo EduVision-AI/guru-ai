@@ -1,0 +1,9 @@
+    tablename    
+-----------------
+ alembic_version
+ auth_audit
+ refresh_tokens
+ user_sessions
+ users
+(5 rows)
+
