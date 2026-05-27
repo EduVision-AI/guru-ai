@@ -1,0 +1,21 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+INFO  [alembic.autogenerate.compare.tables] Detected added table 'auth_audit'
+INFO  [alembic.autogenerate.compare.constraints] Detected added index 'ix_auth_audit_user_id' on '('user_id',)'
+INFO  [alembic.autogenerate.compare.tables] Detected added table 'refresh_tokens'
+INFO  [alembic.autogenerate.compare.constraints] Detected added index 'ix_refresh_tokens_token_hash' on '('token_hash',)'
+INFO  [alembic.autogenerate.compare.constraints] Detected added index 'ix_refresh_tokens_user_id' on '('user_id',)'
+INFO  [alembic.autogenerate.compare.tables] Detected added table 'user_sessions'
+INFO  [alembic.autogenerate.compare.constraints] Detected added index 'ix_user_sessions_user_id' on '('user_id',)'
+INFO  [alembic.autogenerate.compare.tables] Detected added table 'users'
+INFO  [alembic.autogenerate.compare.constraints] Detected added index 'ix_users_email' on '('email',)'
+INFO  [alembic.autogenerate.compare.constraints] Detected added index 'ix_users_is_active' on '('is_active',)'
+INFO  [alembic.autogenerate.compare.constraints] Detected added index 'ix_users_role' on '('role',)'
+INFO  [alembic.autogenerate.compare.constraints] Detected added index 'ix_users_token_version' on '('token_version',)'
+Generating C:\Users\aadi9\guru-ai\services\python-orchestrator\alembic\versions\2e385ef5d3db_init_auth_schema.py ...  done
