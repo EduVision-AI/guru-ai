@@ -1,0 +1,26 @@
+# Node
+node_modules
+.next
+
+# Python
+venv
+__pycache__
+*.pyc
+
+# Env
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Build
+dist
+build
+
+# Repo folders to keep out of GitHub
+.github
+zDev Plan
