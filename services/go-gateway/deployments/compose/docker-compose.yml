@@ -1,0 +1,45 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  python-orchestrator:
+    build:
+      context: ../../../python-orchestrator
+      dockerfile: Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  go-gateway:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    environment:
+      ENVIRONMENT: production
+      PORT: "8080"
+      REDIS_ADDR: redis:6379
+      FASTAPI_BASE_URL: http://python-orchestrator:8000
+      JWT_SECRET: change-me-in-production
+      JWT_ISSUER: guru-ai
+      JWT_AUDIENCE: guru-ai-web
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "/app/gateway", "healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    depends_on:
+      redis:
+        condition: service_healthy
+      python-orchestrator:
+        condition: service_started

@@ -1,0 +1,15 @@
+services:
+  go-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ENVIRONMENT: development
+      PORT: "8080"
+      REDIS_ADDR: redis:6379
+      FASTAPI_BASE_URL: http://python-orchestrator:8000
+      JWT_SECRET: change-me-in-local-dev
+      JWT_ISSUER: guru-ai
+      JWT_AUDIENCE: guru-ai-web
+    volumes:
+      - .:/src
